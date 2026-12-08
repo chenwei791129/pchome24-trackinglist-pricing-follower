@@ -26,6 +26,8 @@ jobs:
       # latest is tagged on default-branch pushes rather than the shared
       # latest=auto flavor, which would only apply it to semver tags.
       enable-latest-tag: false
+      build-args: |
+        APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
       additional-tags: |
         type=sha,prefix=
         type=raw,value=latest,enable={{is_default_branch}}
