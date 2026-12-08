@@ -24,6 +24,7 @@ FROM python:3.15-alpine
 # picked up when this layer is rebuilt rather than served from the build cache.
 # Also remove pip: the app runs from /app/.venv and never invokes it, while its
 # vendored urllib3, msgpack and setuptools' pkg_resources carry known CVEs.
+ARG APK_REFRESH
 RUN apk upgrade --no-cache \
     && python -m pip uninstall -y pip
 
